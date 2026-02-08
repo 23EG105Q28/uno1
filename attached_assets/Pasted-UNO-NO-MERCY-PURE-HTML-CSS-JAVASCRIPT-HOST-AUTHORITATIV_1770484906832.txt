@@ -1,0 +1,304 @@
+UNO NO MERCY — PURE HTML, CSS & JAVASCRIPT (HOST-AUTHORITATIVE)
+Project Goal
+
+Build a browser-based UNO No Mercy multiplayer game using ONLY HTML, CSS, and Vanilla JavaScript, with no backend, no database, and no external services.
+
+The game must support 2–20 players using a game code, with a host-authoritative peer model where the host browser enforces all rules.
+
+This is a party-style online game, not a ranked or cheat-proof system.
+
+HARD CONSTRAINTS (DO NOT VIOLATE)
+
+Only HTML, CSS, JavaScript
+
+No Node.js, Firebase, Supabase, APIs, or servers
+
+Multiplayer via WebRTC DataChannels
+
+One player acts as host (authority)
+
+All game rules enforced by host JS
+
+Clients send intent only, host validates everything
+
+Networking Model
+Host
+
+Generates game code
+
+Maintains full game state
+
+Validates all moves
+
+Runs timers
+
+Resolves draw stacks
+
+Detects wins & instant losses
+
+Clients
+
+Send actions (play card, draw, UNO)
+
+Receive authoritative updates
+
+Cannot modify game state
+
+If host disconnects → game ends (acceptable tradeoff).
+
+Game Flow
+Landing Screen
+
+Player name input
+
+Buttons:
+
+Create Game
+
+Join Game
+
+Game code input (Join only)
+
+Create Game (Host)
+
+Generate 6-character alphanumeric game code
+
+Initialize WebRTC room
+
+Show lobby:
+
+Player list
+
+Start Game button
+
+Rule toggles (private rooms)
+
+Join Game
+
+Enter name + game code
+
+Connect to host via WebRTC
+
+Receive game state snapshots
+
+UNO NO MERCY — FULL RULESET (MANDATORY)
+Players
+
+Min: 2
+
+Max: 20
+
+Starting cards: 7
+
+Objective
+
+First player to have 0 cards
+
+OR force another player to draw ≥25 cards in one resolution (instant loss)
+
+Card Types
+Standard
+
+Numbers 0–9
+
+Skip
+
+Reverse (2 players = Skip)
+
++2
+
+No Mercy Cards
+
++4 (play anytime, stacks)
+
++6 (play anytime, stacks, no challenge)
+
++10 (play anytime, stacks, nuclear)
+
+Skip All (skip everyone, same player plays again)
+
+Wild Swap Hands (swap with chosen player)
+
+Targeted Draw (chosen player draws 5 immediately)
+
+Stacking Rules (NON-NEGOTIABLE)
+
++2, +4, +6, +10 ALL stack
+
+No limits
+
+If a player cannot stack:
+
+They draw the full stack
+
+Lose their turn
+
+If stack ≥25 → instant loss, game ends immediately
+
+UNO Call Rule
+
+When a player reaches 1 card:
+
+Show UNO button
+
+3-second grace timer
+
+Failure:
+
+Draw 5 cards
+
+Safe if they reach next turn
+
+Endgame Brutality
+
+Last card can be ANY card
+
+Draw effects still apply after win
+
+If draw causes 25+ → affected player still loses
+
+Illegal Moves (HOST MUST AUTO-REJECT)
+
+Playing out of turn
+
+Playing wrong color/number
+
+Avoiding a draw stack
+
+Stacking non-draw cards
+
+Skipping UNO call beyond grace window
+
+Any client-side rule enforcement
+
+Timers & Rage-Quit Handling
+Turn Timer
+
+10–15 seconds per turn
+
+Timeout:
+
+Auto-draw 1
+
+Auto-skip
+
+During stack:
+
+Auto-draw full stack
+
+Disconnects
+
+Player marked inactive
+
+Host AI:
+
+Auto-plays legal moves OR
+
+Auto-draw + skip
+
+If draw causes 25+ → instant loss still applies
+
+Game Modes
+Casual No Mercy
+
+Draw cap = 20 (no instant loss)
+
+Ranked No Mercy (LOCAL ONLY)
+
+Full rules
+
+Stats not persisted (display-only)
+
+Private Room
+
+Host toggles:
+
++6
+
++10
+
+Skip All
+
+Targeted Draw
+
+UI / UX REQUIREMENTS
+
+Responsive (desktop + mobile)
+
+Circular or scrollable layout for up to 20 players
+
+Clear indicators:
+
+Current turn
+
+Direction
+
+Card count per player
+
+Eliminated players
+
+Lightweight animations only
+
+Performance prioritized over visuals
+
+JavaScript Architecture
+Global Game State (HOST)
+gameState = {
+  players: [],
+  currentTurn,
+  direction,
+  drawStackTotal,
+  discardPile,
+  drawPile,
+  timers,
+  pendingUNO,
+  phase
+};
+
+Required Core Functions
+
+createGame()
+
+joinGame()
+
+startGame()
+
+validateMove()
+
+applyCardEffect()
+
+resolveDrawStack()
+
+nextTurn()
+
+handleUNO()
+
+handleTimeout()
+
+eliminatePlayer()
+
+broadcastState()
+
+Deliverables
+
+index.html
+
+style.css
+
+script.js
+
+Fully playable UNO No Mercy game
+
+Works entirely in browser
+
+No external dependencies
+
+HONEST DISCLAIMERS (DO NOT OMIT)
+
+Host-authoritative peer game
+
+No anti-cheat guarantees
+
+No persistent accounts
+
+Not suitable for competitive ranked play
